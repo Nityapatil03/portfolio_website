@@ -5,6 +5,8 @@
 
 // LocalStorage & Session Keys
 const STORAGE_KEY = 'portfolio_cms_data_v1';
+const DATA_VERSION_KEY = 'portfolio_cms_data_version_v1';
+const CURRENT_DATA_VERSION = '2026-12-10-foodhub';
 const AUTH_KEY = 'portfolio_cms_auth_session';
 
 // Firebase Realtime Database Sync Configuration
@@ -57,6 +59,18 @@ const DEFAULT_PORTFOLIO_DATA = {
     ],
     projects: [
         {
+            id: "proj-3",
+            title: "FoodHub",
+            category: "Full-Stack",
+            description: "A full-stack MERN restaurant and food ordering web application featuring an interactive menu, table reservations, JWT authentication, admin dashboard, and real-time order updates with Socket.IO.",
+            image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
+            tags: ["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Socket.IO", "JWT"],
+            demoUrl: "https://foodhub-client-ebon.vercel.app/",
+            githubUrl: "https://github.com/Nityapatil03/foodhub-client",
+            featured: true,
+            createdAt: "2026-12-10"
+        },
+        {
             id: "proj-1",
             title: "TaskMaster To-Do List App",
             category: "Web",
@@ -79,18 +93,6 @@ const DEFAULT_PORTFOLIO_DATA = {
             githubUrl: "https://github.com/Nityapatil03",
             featured: true,
             createdAt: "2026-02-10"
-        },
-        {
-            id: "proj-3",
-            title: "Product Management System",
-            category: "Full-Stack",
-            description: "A full-stack MERN application featuring CRUD operations, user role authentication, sales metrics tracking, and product inventory management dashboard.",
-            image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
-            tags: ["React", "Node.js", "Express.js", "MongoDB", "REST API"],
-            demoUrl: "https://github.com/Nityapatil03",
-            githubUrl: "https://github.com/Nityapatil03",
-            featured: false,
-            createdAt: "2025-11-20"
         }
     ],
     services: [
@@ -221,6 +223,7 @@ const PortfolioStore = {
 
                 // Update localStorage cache without re-triggering syncToFirebase
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(remoteData));
+                localStorage.setItem(DATA_VERSION_KEY, CURRENT_DATA_VERSION);
                 window.dispatchEvent(new CustomEvent('portfolioDataUpdated', { detail: remoteData }));
                 return remoteData;
             }
@@ -310,7 +313,9 @@ const PortfolioStore = {
     getData() {
         try {
             const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) {
+            const cachedVersion = localStorage.getItem(DATA_VERSION_KEY);
+            if (!raw || cachedVersion !== CURRENT_DATA_VERSION) {
+                localStorage.setItem(DATA_VERSION_KEY, CURRENT_DATA_VERSION);
                 this.setData(DEFAULT_PORTFOLIO_DATA);
                 return JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO_DATA));
             }
