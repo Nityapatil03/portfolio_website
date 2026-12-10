@@ -6,7 +6,7 @@
 // LocalStorage & Session Keys
 const STORAGE_KEY = 'portfolio_cms_data_v1';
 const DATA_VERSION_KEY = 'portfolio_cms_data_version_v1';
-const CURRENT_DATA_VERSION = '2026-12-10-foodhub';
+const CURRENT_DATA_VERSION = '2026-12-10-smart-clinic-demo';
 const AUTH_KEY = 'portfolio_cms_auth_session';
 
 // Firebase Realtime Database Sync Configuration
@@ -89,7 +89,7 @@ const DEFAULT_PORTFOLIO_DATA = {
             description: "A native Android application for seamless appointment booking, doctor management, and secure user authentication with real-time Firebase database integration.",
             image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
             tags: ["Android Studio", "Java", "Firebase", "Realtime DB"],
-            demoUrl: "https://github.com/Nityapatil03",
+            demoUrl: "https://pms-frontend-mauve-five.vercel.app/login",
             githubUrl: "https://github.com/Nityapatil03",
             featured: true,
             createdAt: "2026-02-10"
